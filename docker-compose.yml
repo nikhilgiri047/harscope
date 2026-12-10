@@ -1,0 +1,6 @@
+services:
+  harscope:
+    build: .
+    ports:
+      - "8160:8160"
+    restart: unless-stopped
