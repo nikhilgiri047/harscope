@@ -1,32 +1,43 @@
 # HarScope
 
-Offline HTTP Archive (HAR) analyzer. Parse a `.har` export, inspect a timing
-waterfall by phase, find slow and heavy requests, detect duplicates and sensitive
-headers, compare two captures, check budgets, and simulate the impact of caching
-selected requests on critical path and page load. One Node process, zero network,
-zero runtime dependencies.
+Offline HTTP Archive (HAR) analyzer.
 
-## World-first capability
+One Node process. Zero npm dependencies. Zero network calls.
 
-**Cache optimization simulation from recorded initiator relationships.** Select
-requests (or all cacheable ones) and HarScope recomputes the critical path and
-estimated page load with those requests treated as cache hits, reporting saved
-milliseconds and bytes. Comparable offline viewers visualize timings but do not
-estimate this cache scenario. See `docs/PRIOR_ART.md`.
+## What it does
 
-## State of the art
+Parse a `.har` export, inspect a phase-by-phase timing waterfall, find slow and heavy requests, detect duplicates and sensitive headers, compare captures, check budgets, and simulate caching.
 
-HAR analysis is split between browser-style viewers (Netscope, Orca, harviewer),
-CLI analyzers (lacspace-har, wiretrail, hargrep, harlite), and local-first web
-tools (har-analyzer.dev). They cover waterfalls, summaries, diff, budgets, and
-redaction. HarScope differs by combining interactive phase waterfall, sensitive-data
-scan, duplicate detection, diff, budget, and cache simulation in one offline
-workspace, with critical-path attribution from `_initiator` metadata.
+## Visual proof
 
-## Run
+![HarScope dashboard](docs/screenshots/overview.png)
+
+## Quick start
 
 ```bash
-npm start    # http://127.0.0.1:8160
+cd harscope
+npm test           # 13 tests, node --test
+npm run lint       # syntax check
+npm start          # http://127.0.0.1:8160
 ```
 
-Or `docker compose up`.
+## Key features
+
+- Parse `.har` files, including demo captures
+- Waterfall with blocked / DNS / connect / SSL / send / wait / receive / cache-hit phases
+- Summary cards: requests, transfer size, content size, saved by compression, domains, errors, cache hits, page load
+- Slowest requests and largest requests rankings
+- Sensitive header and data scan (auth headers, cookies, tokens)
+- Duplicate request detection
+- Capture diff between two HAR files
+- Budget checks for bytes and milliseconds
+- Cache simulation with selectable cache targets
+- Light and dark themes, keyboard shortcuts, 360px layout, strict CSP
+
+## Why it matters
+
+Offline HAR viewers visualize timings; HarScope estimates the effect of a cache scenario before you change a header.
+
+## License
+
+MIT
